@@ -121,6 +121,42 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 1
+    - name: CH07PE08 Test 1
+      id: ch07pe08-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE08 Test 1
+        setup-command: g++ CH07PE08.cpp -o test
+        command: "./test"
+        input: Snoopy 135792468 TheRedBaron00 dogHouse45
+        expected-output: Snoopy xxxxxxxxx TheRedBaron00 xxxxxxxxxxxx
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE08 Test 2
+      id: ch07pe08-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE08 Test 2
+        setup-command: g++ CH07PE08.cpp -o test
+        command: "./test"
+        input: Ramona Quimby 123456789 RQuimby82 password123
+        expected-output: Ramona Quimby xxxxxxxxx RQuimby82 xxxxxxxxxxx
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE08 Test 3
+      id: ch07pe08-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE08 Test 3
+        setup-command: g++ CH07PE08.cpp -o test
+        command: "./test"
+        input: Anne Shirley Blythe 194637784 GreenGablesGirl secretCode123
+        expected-output: Anne Shirley Blythe xxxxxxxxx GreenGablesGirl xxxxxxxxxxxxxx
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -131,5 +167,8 @@ jobs:
         CH07PE04-TEST-1_RESULTS: "${{steps.ch07pe04-test-1.outputs.result}}"
         CH07PE04-TEST-2_RESULTS: "${{steps.ch07pe04-test-2.outputs.result}}"
         CH07PE04-TEST-3_RESULTS: "${{steps.ch07pe04-test-3.outputs.result}}"
+        CH07PE08-TEST-1_RESULTS: "${{steps.ch07pe08-test-1.outputs.result}}"
+        CH07PE08-TEST-2_RESULTS: "${{steps.ch07pe08-test-2.outputs.result}}"
+        CH07PE08-TEST-3_RESULTS: "${{steps.ch07pe08-test-3.outputs.result}}"
       with:
-        runners: ch07pe02-test-1,ch07pe02-test-2,ch07pe02-test-3,ch07pe02-test-4,ch07pe04-test-1,ch07pe04-test-2,ch07pe04-test-3
+        runners: ch07pe02-test-1,ch07pe02-test-2,ch07pe02-test-3,ch07pe02-test-4,ch07pe04-test-1,ch07pe04-test-2,ch07pe04-test-3,ch07pe08-test-1,ch07pe08-test-2,ch07pe08-test-3
