@@ -1,0 +1,96 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH07PE02 Test 1
+      id: ch07pe02-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE02 Test 1
+        setup-command: g++ CH07PE02.cpp -o test
+        command: "./test"
+        input: |-
+          25000
+          10
+        expected-output: |-
+          Option 3 is the best and the royalty is: 33400.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 31250.00
+          Royalty option 3: 33400.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE02 Test 2
+      id: ch07pe02-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE02 Test 2
+        setup-command: g++ -o CH07PE02.cpp test
+        command: "./test"
+        input: |-
+          4100
+          50
+        expected-output: |-
+          Option 2 is the best and the royalty is: 25625.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 25625.00
+          Royalty option 3: 20700.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE02 Test 3
+      id: ch07pe02-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE02 Test 3
+        setup-command: g++ CH07PE02 -o test
+        command: "./test"
+        input: |-
+          4000
+          50
+        expected-output: |-
+          Options 1 and 2 are the same and give the best royalty, which is: 25000.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 25000.00
+          Royalty option 3: 20000.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE02 Test 4
+      id: ch07pe02-test-4
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE02 Test 4
+        setup-command: g++ CH07PE02.cpp -o Test
+        command: "./Test"
+        input: |-
+          500
+          10
+        expected-output: |-
+          Option 1 is the best and the royalty is: 25000.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 625.00
+          Royalty option 3: 500.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH07PE02-TEST-1_RESULTS: "${{steps.ch07pe02-test-1.outputs.result}}"
+        CH07PE02-TEST-2_RESULTS: "${{steps.ch07pe02-test-2.outputs.result}}"
+        CH07PE02-TEST-3_RESULTS: "${{steps.ch07pe02-test-3.outputs.result}}"
+        CH07PE02-TEST-4_RESULTS: "${{steps.ch07pe02-test-4.outputs.result}}"
+      with:
+        runners: ch07pe02-test-1,ch07pe02-test-2,ch07pe02-test-3,ch07pe02-test-4
