@@ -157,6 +157,63 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 1
+    - name: CH07PE10 Test 1
+      id: ch07pe10-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE10 Test 1
+        setup-command: g++ CH07PE10.cpp -o test
+        command: "./test"
+        input: |-
+          5
+          1
+          3
+        expected-output: |-
+          1       0.00272550             7200.00
+          2       0.00545099            14400.00
+          3       0.00817649            21600.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE10 Test 2
+      id: ch07pe10-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE10 Test 2
+        setup-command: g++ CH07PE10.cpp -o test
+        command: "./test"
+        input: |-
+          10
+          5
+          5
+        expected-output: "1       0.00327059            86400.00  \n2       0.00654119
+          \          172800.00  \n3       0.00981178           259200.00\n4       0.01308238
+          \          345600.00\n5       0.01635297           432000.00"
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE10 Test 3
+      id: ch07pe10-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE10 Test 3
+        setup-command: g++ CH07PE10.cpp -o test
+        command: "./test"
+        input: |-
+          17000
+          10
+          7
+        expected-output: |-
+          1       0.92666837         24480000.00
+          2       1.85333674         48960000.00
+          3       2.78000510         73440000.00
+          4       3.70667347         97920000.00
+          5       4.63334184        122400000.00
+          6       5.56001021        146880000.00
+          7       6.48667858        171360000.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -170,5 +227,8 @@ jobs:
         CH07PE08-TEST-1_RESULTS: "${{steps.ch07pe08-test-1.outputs.result}}"
         CH07PE08-TEST-2_RESULTS: "${{steps.ch07pe08-test-2.outputs.result}}"
         CH07PE08-TEST-3_RESULTS: "${{steps.ch07pe08-test-3.outputs.result}}"
+        CH07PE10-TEST-1_RESULTS: "${{steps.ch07pe10-test-1.outputs.result}}"
+        CH07PE10-TEST-2_RESULTS: "${{steps.ch07pe10-test-2.outputs.result}}"
+        CH07PE10-TEST-3_RESULTS: "${{steps.ch07pe10-test-3.outputs.result}}"
       with:
-        runners: ch07pe02-test-1,ch07pe02-test-2,ch07pe02-test-3,ch07pe02-test-4,ch07pe04-test-1,ch07pe04-test-2,ch07pe04-test-3,ch07pe08-test-1,ch07pe08-test-2,ch07pe08-test-3
+        runners: ch07pe02-test-1,ch07pe02-test-2,ch07pe02-test-3,ch07pe02-test-4,ch07pe04-test-1,ch07pe04-test-2,ch07pe04-test-3,ch07pe08-test-1,ch07pe08-test-2,ch07pe08-test-3,ch07pe10-test-1,ch07pe10-test-2,ch07pe10-test-3
