@@ -36,7 +36,7 @@ jobs:
       uses: classroom-resources/autograding-io-grader@v1
       with:
         test-name: CH07PE02 Test 2
-        setup-command: g++ -o CH07PE02.cpp test
+        setup-command: g++ CH07PE02.cpp -o test
         command: "./test"
         input: |-
           4100
@@ -54,7 +54,7 @@ jobs:
       uses: classroom-resources/autograding-io-grader@v1
       with:
         test-name: CH07PE02 Test 3
-        setup-command: g++ CH07PE02 -o test
+        setup-command: g++ CH07PE02.cpp -o test
         command: "./test"
         input: |-
           4000
@@ -72,8 +72,8 @@ jobs:
       uses: classroom-resources/autograding-io-grader@v1
       with:
         test-name: CH07PE02 Test 4
-        setup-command: g++ CH07PE02.cpp -o Test
-        command: "./Test"
+        setup-command: g++ CH07PE02.cpp -o test
+        command: "./test"
         input: |-
           500
           10
@@ -85,6 +85,42 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 1
+    - name: CH07PE04 Test 1
+      id: ch07pe04-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE04 Test 1
+        setup-command: g++ CH07PE04.cpp -o test
+        command: "./test"
+        input: nouveau
+        expected-output: 'After removing vowels: nv'
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE04 Test 2
+      id: ch07pe04-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE04 Test 2
+        setup-command: g++ CH07PE04.cpp -o test
+        command: "./test"
+        input: AmOeBa
+        expected-output: 'After removing vowels: mB'
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH07PE04 Test 3
+      id: ch07pe04-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE04 Test 3
+        setup-command: g++ CH07PE04.cpp -o test
+        command: "./test"
+        input: supercalifragilisticexpialidocious
+        expected-output: 'After removing vowels: sprclfrglstcxpldcs'
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -92,5 +128,8 @@ jobs:
         CH07PE02-TEST-2_RESULTS: "${{steps.ch07pe02-test-2.outputs.result}}"
         CH07PE02-TEST-3_RESULTS: "${{steps.ch07pe02-test-3.outputs.result}}"
         CH07PE02-TEST-4_RESULTS: "${{steps.ch07pe02-test-4.outputs.result}}"
+        CH07PE04-TEST-1_RESULTS: "${{steps.ch07pe04-test-1.outputs.result}}"
+        CH07PE04-TEST-2_RESULTS: "${{steps.ch07pe04-test-2.outputs.result}}"
+        CH07PE04-TEST-3_RESULTS: "${{steps.ch07pe04-test-3.outputs.result}}"
       with:
-        runners: ch07pe02-test-1,ch07pe02-test-2,ch07pe02-test-3,ch07pe02-test-4
+        runners: ch07pe02-test-1,ch07pe02-test-2,ch07pe02-test-3,ch07pe02-test-4,ch07pe04-test-1,ch07pe04-test-2,ch07pe04-test-3
